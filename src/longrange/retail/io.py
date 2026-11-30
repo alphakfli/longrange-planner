@@ -98,10 +98,10 @@ def retail_template_bytes() -> bytes:
     with pd.ExcelWriter(buf, engine="openpyxl") as xw:
         rows = [[name, spec["help"], c.name, "yes" if c.required else "", c.help] for name, spec in RETAIL_SCHEMA.items()
                 for c in spec["columns"]]
-        pd.DataFrame(rows, columns=["table", "about", "column", "required", "meaning"]).to_excel(xw, "README", index=False)
+        pd.DataFrame(rows, columns=["table", "about", "column", "required", "meaning"]).to_excel(xw, sheet_name="README", index=False)
         for name in RETAIL_SCHEMA:
-            empty_retail(name).to_excel(xw, name, index=False)
-        pd.DataFrame({"key": ["as_of_week", "horizon_weeks", "moq_rule"], "value": ["", 26, "raise"]}).to_excel(xw, "settings", index=False)
+            empty_retail(name).to_excel(xw, sheet_name=name, index=False)
+        pd.DataFrame({"key": ["as_of_week", "horizon_weeks", "moq_rule"], "value": ["", 26, "raise"]}).to_excel(xw, sheet_name="settings", index=False)
     return buf.getvalue()
 
 
@@ -124,11 +124,11 @@ def orders_workbook(r) -> bytes:
             "moq_status", "override_qty", "override_reason", "final_qty", "unit_cost", "cost", "arrival_week",
             "proj_wos_after", "otb_flag", "risk_rank"]
     with pd.ExcelWriter(buf, engine="openpyxl") as xw:
-        o[cols].to_excel(xw, "Vendor orders", index=False)
-        r.vendor_summary.to_excel(xw, "By vendor", index=False)
+        o[cols].to_excel(xw, sheet_name="Vendor orders", index=False)
+        r.vendor_summary.to_excel(xw, sheet_name="By vendor", index=False)
         t = r.transfers.copy()
         t["sku_name"] = t["sku_id"].map(names)
-        t.to_excel(xw, "Store transfers", index=False)
-        r.otb.to_excel(xw, "OTB", index=False)
-        r.exceptions.to_excel(xw, "Exceptions", index=False)
+        t.to_excel(xw, sheet_name="Store transfers", index=False)
+        r.otb.to_excel(xw, sheet_name="OTB", index=False)
+        r.exceptions.to_excel(xw, sheet_name="Exceptions", index=False)
     return buf.getvalue()

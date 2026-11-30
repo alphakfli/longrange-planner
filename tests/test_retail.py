@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from longrange.retail.engine import RetailOverrides, _round_case, brand_table, metrics, run_retail
-from longrange.retail.io import load_retail_files, retail_csv_zip, retail_template_bytes
+from longrange.retail.io import load_retail_files, orders_workbook, retail_csv_zip, retail_template_bytes
 from longrange.retail.models import RetailData, RetailSettings, week_label, week_month
 from longrange.retail.sample import build_retail_sample
 
@@ -143,4 +143,5 @@ def test_hold_rule_and_files_round_trip(sample):
     assert not [i for i in issues if i.severity == "error"]
     assert len(data.skus) == 600 and data.settings.as_of_week == "2026-W49"
     assert retail_template_bytes()[:2] == b"PK"
+    assert orders_workbook(held)[:2] == b"PK"
     assert week_month("2026-W53") == "2026-12"
