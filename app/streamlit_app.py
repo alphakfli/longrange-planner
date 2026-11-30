@@ -59,6 +59,16 @@ def _fig_layout(fig, height=340, **kw):
 
 
 with st.sidebar:
+    MODULE = st.radio("Module", ["Long-range plan", "Retail replenishment"], horizontal=True,
+                      help="Long-range plan: monthly MPS/MRP, capacity and S&OP for a plant. "
+                           "Retail replenishment: weekly store and DC orders, OTB and exceptions for a retailer.")
+if MODULE == "Retail replenishment":
+    import retail_page  # noqa: E402  (lives next to this file)
+
+    retail_page.render()
+    st.stop()
+
+with st.sidebar:
     st.header("Data")
     src = st.radio("Source", ["Sample data", "Upload Excel or CSV"], label_visibility="collapsed")
     issues = []

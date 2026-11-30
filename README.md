@@ -28,11 +28,16 @@ and action messages. It runs on Excel or CSV data, so you can use it before, bes
 | Order management | OTIF against requested and confirmed dates, fill rate, open backlog and past-due lines by customer and item; order promising (available to promise) on firm supply and on the full plan, naming the planned order to firm when a promise is at risk |
 | Planning data health | Sixteen governance checks on material master, demand, supply and order data, each with the records affected, why it matters, the fix in SAP / IBP and an owner; a weighted health score |
 | Supply review | A cross-functional agenda built from the plan: manufacturing, procurement, logistics, customer service, business management and supply chain, each item with the decision needed |
+| Retail replenishment | A second module for retailers: weekly brand and SKU forecast (seasonality, promotions, launches on an analog), weeks of supply, sell-through, in-stock, vendor fill rate and turns; store transfers and vendor orders in case packs with MOQ rules; open to buy by brand and month; open-order tracking and a daily exception list. See [docs/retail-replenishment.md](docs/retail-replenishment.md) |
 | Reports | Excel workbook with every view, a PDF S&OP supply review pack, and an IBP key-figure / Power BI workbook (every output as an Excel Table) |
 
 | Order management | Planning data health |
 | --- | --- |
 | ![Order management](docs/images/orders.png) | ![Planning data health](docs/images/data_health.png) |
+
+| Retail brand dashboard | Suggested vendor orders |
+| --- | --- |
+| ![Retail brand dashboard](docs/images/retail_dashboard.png) | ![Suggested vendor orders](docs/images/retail_orders.png) |
 
 ## Quick start
 

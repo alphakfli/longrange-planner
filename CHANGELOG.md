@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.0 (2026-11-30)
+
+- Retail Replenishment module (sidebar: Module → Retail replenishment), with ten weekly tables (brands, skus, locations,
+  vendors, sales_weekly, inventory_weekly, open_pos, receipts, promotions, parameters) loaded from one workbook, CSVs or a zip.
+- Weekly forecast: 8-week baseline without promo and stock-out weeks × category seasonal index × promo lift; launches on an
+  analog SKU; planner overrides by brand or SKU with a reason.
+- Store transfers from the DC and vendor orders for the DC: order-up-to with LongRange's safety-stock function, case-pack
+  rounding, MOQ raise-or-hold rule, OTB check ranking lines by stockout risk; order overrides keep the original and a reason.
+- Open to buy by brand and month in three buckets (replenishment, limited life, core launches), editable sales plan and target
+  WOS, and last-month variance.
+- Metrics (WOS, backward WOS, sell-through, in-stock, vendor fill rate, on-time receipt, accuracy, bias, turns, excess, aged),
+  brand dashboard with status colours, vendor scorecard, open PO lines, and a grouped exception work list.
+- Sample retailer "Lumière Beauty" (fictional, 600 SKUs) with four demo scenarios; acceptance tests; docs/retail-replenishment.md.
+
 ## 0.3.0 (2026-11-25)
 
 - Order management: optional `order_lines` table (open and shipped customer order lines). Orders tab with OTIF
