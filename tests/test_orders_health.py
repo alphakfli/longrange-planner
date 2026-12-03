@@ -137,4 +137,4 @@ def test_app_smoke():
     at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py"), default_timeout=180)
     at.run()
     assert not at.exception
-    assert "OTIF vs confirmed date" in [m.label for m in at.metric]
+    assert "OTIF" in [m.label for m in at.metric]

@@ -103,7 +103,7 @@ level of the item's segment from `settings.sl_ax` … `sl_cz`:
 
 The logic: an A item's stockout costs the most revenue, so it gets the most protection; a Z item needs far more
 stock for each extra point of service, so the level steps down from X to Z. Service level or safety stock typed
-on the item always wins. The Inventory tab also shows, for every finished good, the safety stock the segment level
+on the item always wins. The Set service levels page also shows, for every finished good, the safety stock the segment level
 would give next to the one in the plan, which shows items that carry too much or too little buffer.
 
 ## 3. Netting (MPS and MRP)

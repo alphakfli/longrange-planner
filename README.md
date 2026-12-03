@@ -57,7 +57,7 @@ streamlit run app/streamlit_app.py
 want to use it.
 
 The dashboard opens in your browser with sample data from a fictional cosmetics plant. Switch to
-**Upload Excel or CSV** in the sidebar to plan your own data.
+**Data → Upload Excel or CSV** in the top bar to plan your own data.
 
 ### Put it online: Streamlit Community Cloud (recommended, fast)
 
@@ -149,7 +149,10 @@ src/longrange/
   engine.py            run_plan(): one call for the whole plan, with scenarios
   reports/             Excel and PDF reports
   cli.py               command line
-app/streamlit_app.py   dashboard
+app/streamlit_app.py   dashboard entry point: page registry, sidebar navigation, top bar
+app/ui.py              navigation groups, palette and CSS, Home cards, alert links
+app/lr_pages.py        long-range plan pages
+app/retail_page.py     retail replenishment pages
 tests/                 pytest suite
 docs/                  data format, planning logic, SAP / IBP mapping, roadmap
 ```

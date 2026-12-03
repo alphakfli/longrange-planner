@@ -2,7 +2,7 @@
 
 A weekly store-and-DC planning module inside LongRange Planner. It turns brand and SKU sales history into a forecast, suggests store transfers and vendor orders in case packs, checks them against vendor MOQ and an open-to-buy (OTB) budget, and lists the exceptions a planning analyst works through each day. It reuses LongRange's safety-stock function.
 
-Code: `src/longrange/retail/` (models, sample, engine, io). Dashboard: `app/retail_page.py`, opened with **Module → Retail replenishment** in the sidebar.
+Code: `src/longrange/retail/` (models, sample, engine, io). Dashboard: `app/retail_page.py`, opened with **Retail** at the top of the sidebar.
 
 ## Planning logic
 
@@ -72,7 +72,7 @@ Store-level exceptions are grouped by SKU, listing the locations.
 
 ## Data format
 
-One workbook with a sheet per table, CSVs named by table, or a .zip of CSVs. The dashboard's Data tab downloads a blank template and the sample as CSVs.
+One workbook with a sheet per table, CSVs named by table, or a .zip of CSVs. The dashboard's Check the data page downloads a blank template and the sample as CSVs.
 
 ### brands (required)
 

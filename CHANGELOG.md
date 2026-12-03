@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.0 (2026-12-03)
+
+- Dashboard redesign: pages grouped by the question they answer. Long-range: Demand, Supply plan, Inventory, Customer
+  orders, S&OP review, Settings & Data. Retail: Sales & forecast, Replenish, Open to buy, Stock health, Settings & Data.
+- Sidebar is navigation only (module switch, Home, one collapsible group per area). Data source, forecast version,
+  horizon, what-if scenario and settings (long-range) and brand, category, location, history and MOQ rule (retail) sit
+  in one top bar and apply to every page; they survive page and module changes.
+- Home page per module: status-tinted headline tiles, one card per area with KPI, small trend chart, status badge and
+  its worst alerts, and a Top alerts card. Every alert opens the page that fixes it with the filter preset.
+- Every page ends with Related links. New palette: navy base, a muted colour per area, green / amber / red for status only.
+- Fix: retail planning failed on pandas 3 when there were no order lines (string dtype in the projected WOS step).
+- The static site build now includes every app module. Plan numbers are unchanged.
+
 ## 0.4.0 (2026-11-30)
 
 - Retail Replenishment module (sidebar: Module → Retail replenishment), with ten weekly tables (brands, skus, locations,

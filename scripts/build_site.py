@@ -30,12 +30,12 @@ INDEX = """<!doctype html>
   <meta name="description" content="Open-source long-term production planning: 18-month MPS, capacity, inventory, alerts and S&amp;OP reports. Demo with fictional data." />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@__VERSION__/build/stlite.css" />
   <style>
-    html, body { margin: 0; height: 100%; background: #F7F9F8; }
-    #boot { position: fixed; inset: 0; display: grid; place-items: center; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #16211F; background: #F7F9F8; z-index: 0; text-align: center; padding: 16px; }
+    html, body { margin: 0; height: 100%; background: #F7F9FA; }
+    #boot { position: fixed; inset: 0; display: grid; place-items: center; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #16211F; background: #F7F9FA; z-index: 0; text-align: center; padding: 16px; }
     #boot h1 { font-size: 26px; margin: 0 0 8px; }
     #boot p { margin: 4px 0; color: #56655F; max-width: 34em; }
     #boot .bar { width: 220px; height: 6px; margin: 18px auto 0; border-radius: 3px; background: #DCE5E1; overflow: hidden; }
-    #boot .bar i { display: block; width: 40%; height: 100%; background: #0D5D6E; animation: slide 1.4s ease-in-out infinite; }
+    #boot .bar i { display: block; width: 40%; height: 100%; background: #1F3A5F; animation: slide 1.4s ease-in-out infinite; }
     @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
     @media (prefers-reduced-motion: reduce) { #boot .bar i { animation: none; width: 100%; } }
     #root { position: relative; z-index: 1; }
@@ -82,7 +82,8 @@ def build() -> Path:
         shutil.copy2(src, dest)
         files[mounted] = {"url": f"./app/{mounted}"}
 
-    add(ROOT / "app" / "streamlit_app.py", "streamlit_app.py")
+    for py in sorted((ROOT / "app").glob("*.py")):   # entry point, pages and the shared ui module
+        add(py, py.name)
     pkg = ROOT / "src" / "longrange"
     for py in sorted(pkg.rglob("*.py")):
         add(py, "longrange/" + py.relative_to(pkg).as_posix())

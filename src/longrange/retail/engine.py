@@ -440,9 +440,12 @@ def run_retail(data: RetailData, overrides: RetailOverrides | None = None) -> Re
     orders["final_qty"] = np.where(orders["override_qty"].notna(), orders["override_qty"], orders["suggested_qty"])
     orders["cost"] = orders["final_qty"] * orders["unit_cost"]
     with np.errstate(all="ignore"):
-        aft = orders["sku_id"].map(dict(zip(dc["sku_id"], after, strict=True)))
-        orders["proj_wos_after"] = np.where(aft > 0, (orders["sku_id"].map(dict(zip(dc["sku_id"], network_ip, strict=True)))
-                                                     + orders["final_qty"] - orders["sku_id"].map(dict(zip(dc["sku_id"], dem_L, strict=True)))) / aft, np.nan)
+        # astype(float): on pandas 3 an empty mapped string column stays str and cannot be subtracted
+        def by_sku(values):
+            return orders["sku_id"].map(dict(zip(dc["sku_id"], values, strict=True))).astype(float)
+        aft = by_sku(after)
+        orders["proj_wos_after"] = np.where(aft > 0, (by_sku(network_ip) + orders["final_qty"].astype(float) - by_sku(dem_L)) / aft,
+                                            np.nan)
     orders["arrival_week"] = [add_weeks(as_of, int(lt)) for lt in orders["lead_time_weeks"]]
     orders["arrival_month"] = orders["arrival_week"].map(week_month)
     vendor_summary = pd.DataFrame(vrows, columns=["vendor_id", "vendor_name", "lines", "units", "value", "moq_value", "moq_status"])
